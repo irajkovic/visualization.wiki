@@ -8,13 +8,25 @@ Following are two examples of different layouts. Both use exactly the same binar
 
 <img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/automotive.png" width="500" alt="Example of automotive configuration">
 
-# Interface
+# Network Interface
 
-At the moment, visualization can only receive values on UDP port specified by the <port> tag in configuration. Plans are to provide communication in other direction as well, via command buttons and virtual pots. This would extend use cases of visualization so it can be used as a control panel for any device capable of using UDP protocol.
+At the moment, visualization can only receive values on UDP port specified by the <port> tag in configuration. Plans are to provide communication in other direction as well, via command buttons and virtual pots. This would extend use cases of visualization so it can be used as a control panel for any device capable of using UDP network protocol.
 
 UDP interface has structure given in the image below.
 
 <img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/package.png" width="300" alt="UDP package structure">
+
+# Configuration 
+
+Configurations are defined through XML file. File path to the XML file is given as a first command line parameter. If file path is missing, application will attempt to load configuration at path configs/default.xml. Configuration file consists of three main sections.
+
+First section (`configuration`) describes basic properties, such as window resolution and UDP port number. By changing UDP port number, it is possible to have many instances of application running on the same computer. One example of such usage could be support for multiple screens.
+
+`signals` section describes list of signals that will be available for monitoring. Each signal must have unique id, which will be used by the instrument to specify which signal is being monitored. Signals are sent via their raw values. To convert raw value into usable form, signal is multiplied by factor, and then offset is added. Factor and offset values are defined for each signal. This enables application to use simple unsigned integers to transfer values in UDP, instead of using floats which may not be supported by some micro controllers. 
+Also, as signal real value calculation is done on the application, this can simplify micro controller code implementation: for example, micro controller can send raw values received from ADC directly to the visualization server, and let the server handle conversion into user readable values.
+
+`instruments` section lists positions, sizes, types, colors, font sizes and other instrument specific properties. Signal id is specified here as well. Multiple instruments can show values for the same signal. Also, it is possible for one instrument to show values for several signals, but this needs to be implemented in the instrument code. One such instrument is XY plot, which shows values from two different signals on two orthogonal axis.
+
 
 
 
