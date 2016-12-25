@@ -4,8 +4,8 @@ Visualization is an application for real-time monitoring of any set of values. V
 
 Following are two examples of different layouts. Both use exactly the same binary executable, the only difference is that different configuration XML file is used. This allows for very flexible run-time configuration.
 
-![Example of CPU monitor configuration](../images/cpu_monitor.png)
+![Example of CPU monitor configuration](images/cpu_monitor.png)
 
-![Example of automotive configuration](../images/automotive.png)
+![Example of automotive configuration](images/automotive.png)
 
 
