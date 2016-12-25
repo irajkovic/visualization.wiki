@@ -27,7 +27,9 @@ Also, as signal real value calculation is done on the application, this can simp
 
 `instruments` section lists positions, sizes, types, colors, font sizes and other instrument specific properties. Signal id is specified here as well. Multiple instruments can show values for the same signal. Also, it is possible for one instrument to show values for several signals, but this needs to be implemented in the instrument code. One such instrument is XY plot, which shows values from two different signals on two orthogonal axis.
 
+# Multiplatform abilities
 
+Visualization is developed with C++ and Qt. It was initially developed on GNU/Linux machine, however, no system specific features were used. This means that it should be quite easy to port it to different platforms. For desktop platforms (Windows, Mac OSX), it should work out of the box - by simply compiling code for target platform.
 
 
 
