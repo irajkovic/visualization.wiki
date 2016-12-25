@@ -6,7 +6,7 @@ Following are two examples of different layouts. Both use exactly the same binar
 
 ![Example of CPU monitor configuration](https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/cpu_monitor.png)
 
-![Example of automotive configuration](https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/cpu_monitor.png)
+![Example of automotive configuration](https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/automotive.png)
 
 
 
