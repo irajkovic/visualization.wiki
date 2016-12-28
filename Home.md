@@ -31,6 +31,20 @@ Also, as signal real value calculation is done on the application, this can simp
 
 Visualization is developed with C++ and Qt. It was initially developed on GNU/Linux machine, however, no system specific features were used. This means that it should be quite easy to port it to different platforms. For desktop platforms (Windows, Mac OSX), it should work out of the box - by simply compiling code for target platform.
 
+# Building and running from CLI
 
+1. Open project folder
 
+    `cd project`
 
+2. Create Makefile
+
+    `qmake visualization.pro`
+
+3. Compile
+
+    `make`
+
+4. Run with cpu_monitor configuration 
+
+    `./visualization ../configs/cpu_monitor.xml`
