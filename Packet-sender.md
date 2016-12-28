@@ -13,7 +13,7 @@ Folder `sender` can be considered somewhat of a framework for UDP sender system.
 
 ### Usage example
 
-Send signal 0 to raw value 42:
+Send raw value of 42 to signal with id 0:
 `python single.py 0 42`
 
 Start cpu monitoring and map cpu usage value to signal id 7:
