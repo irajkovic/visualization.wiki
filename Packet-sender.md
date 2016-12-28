@@ -5,11 +5,11 @@ Packet sender is implemented in python. It's intended to provide simple way to s
 
 ### Structure
 
-Python files are located in packet_sender folder. Within this folder, can currently be found, which serve as CLI entry points: single.py and cpu_usage.py. 
+Python files are located in packet_sender folder. Scripts located in this folder serve as CLI entry points. Two simple scripts are currently provided: single.py and cpu_usage.py. 
 
-Script single.py allows for a single packet to be sent, while cpu_usage will monitor host cpu usage and update Visualization server with these values. IP and port are currently hard coded, but can easily be changed. In the future, it's probably smarter to use values provided by CLI arguments.
+Script single.py allows for a single packet to be sent, while cpu_usage.py will monitor host cpu usage and update Visualization server with these values. IP and port are currently hard coded, but can easily be changed. In the future, it's probably smarter to use values provided by CLI arguments.
 
-Folder `sender` is heart of the system, which provides classes for representing signal, server and udp package.
+Folder `sender` can be considered somewhat of a framework for UDP sender system. It provides classes for representing signal, server and forming and sending UDP package. New entry point scripts can be developed by using this simple framework.
 
 ### Usage example
 
