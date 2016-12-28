@@ -1,7 +1,7 @@
 ## Packet sender
 
 ### Purpose
-Packet sender is implemented in python. It's intended to provide simple way to send packages from command line. This could simplify integration of Visualization to existing monitoring applications on environments that provide python support. For example, python script might be triggered by CRON on server farm so each server can report on it's status and resource usage.
+Packet sender is implemented in python. It's intended to provide simple way to send Visualization packages from command line. This could simplify integration of Visualization to existing monitoring applications on environments that provide python support. For example, python script might be triggered by CRON on server farm so each server can report on it's status and resource usage.
 
 ### Structure
 
