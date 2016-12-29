@@ -10,11 +10,16 @@ Following are two examples of different layouts. Both use exactly the same binar
 
 # Network Interface
 
-At the moment, visualization can only receive values on UDP port specified by the <port> tag in configuration. Plans are to provide communication in other direction as well, via command buttons and virtual pots. This would extend use cases of visualization so it can be used as a control panel for any device capable of using UDP network protocol.
+Visualization can receive values on UDP port specified by the <port> tag in configuration. Control buttons are supported so Visualization can also send UDP packets to control particular devices and serve as a control panel.
 
-UDP interface has structure given in the image below.
+## Receiving signal updates
+Structure of UDP package for receiving signal update values is given in the image below.
 
 <img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/package.png" width="300" alt="UDP package structure">
+
+## Sending commands
+
+Push button is single control currently supported for sending commands from Visualization. Plan is to add slider controls as well as multiple position switch control. When pressed, Visualization will send message in a form of UDP package to specified socket. Contents of the message, as well as IP and port are defined in configuration XML file.
 
 # Configuration 
 
