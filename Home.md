@@ -23,7 +23,7 @@ Push button is single control currently supported for sending commands from Visu
 
 # Configuration 
 
-Configurations are defined through XML file. File path to the XML file is given as a first command line parameter. If file path is missing, application will attempt to load configuration at path configs/default.xml. Configuration file consists of three main sections.
+Configurations are defined through XML file. File path to the XML file is given as a first command line parameter. If file path is missing, application will attempt to load configuration at path configs/default.xml. Configuration file consists of four important sections: basic configuration properties, and list of signals, instruments and controls.
 
 ## Configuration properties
 First section (`configuration`) describes basic properties, such as window resolution and UDP port number. By changing UDP port number, it is possible to have many instances of application running on the same computer. One example of such usage could be support for multiple screens.
