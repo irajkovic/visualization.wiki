@@ -15,7 +15,7 @@ Following are two examples of different configurations. Both use exactly the sam
 
 # Configuration 
 
-Configurations are defined through XML file. File path to the XML file is given as a first command line parameter. If file path is missing, application will attempt to load configuration at path configs/default.xml. Configuration file consists of four important sections: basic configuration properties, and list of signals, instruments and controls.
+Configurations are defined through XML file. File path to the XML file is given as a first command line parameter. If file path is missing, application will attempt to load configuration at path configs/default.xml. Configuration file consists of several important sections: basic configuration properties, list of signals, instruments, controls and statics.
 
 If "editor" is passed as command line parameter, application will start in WYSIWYG editor mode. This allows loading existing configuration, adding and editing of signals and instruments. Editor is still in it's early stage, however it is usable and can be seen in action in the following image.
 
