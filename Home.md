@@ -19,7 +19,7 @@ Configurations are defined through XML file. File path to the XML file is given 
 
 If "editor" is passed as command line parameter, application will start in WYSIWYG editor mode. This allows loading existing configuration, adding and editing of signals and instruments. Editor is still in it's early stage, however it is usable and can be seen in action in the following image.
 
-<img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/wysiwyg_configuration_editor.png" width="800" alt="WYSIWYG configuration editor">
+<img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/config_arduino.jpg" width="800" alt="WYSIWYG configuration editor">
 
 Components that are not supported can be edited directly through XML file.
 
