@@ -1,29 +1,27 @@
 # Introduction
 
-Visualization is an application for real-time monitoring of any set of values. Values are shown on virtual instruments. Several types of instruments are developed, such as analog, digital, time plot, two axis plot, led instrument, etc. Layout and properties of these instruments are read from configuration xml file.
+Visualization is an application for real-time monitoring and control. To achieve this, it uses several types of components:
+* Virtual instruments, for showing monitored values. These include instruments such as analog, digital, time plot, two axis plot, led instrument, etc. 
+* Controls, for sending commands. Only action button is supported at the moment.
+* Statics, for showing predefined images
 
-Following are two examples of different layouts. Both use exactly the same binary executable, the only difference is that different configuration XML file is used. This allows for very flexible run-time configuration.
+Layout and properties of these components is loaded from configuration XML file during run-time. Application also includes WYSIWYG configuration editor. Work on editor is still in progress and it currently supports editing of signals and instruments. 
+
+Following are two examples of different configurations. Both use exactly the same binary executable, the only difference is that different configuration XML file is used. This allows for very flexible run-time configuration.
 
 <img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/cpu_monitor.png" width="500" alt="Example of CPU monitor configuration">
 
 <img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/automotive.png" width="500" alt="Example of automotive configuration">
 
-# Network Interface
-
-Visualization can receive values on UDP port specified by the <port> tag in configuration. Control buttons are supported so Visualization can also send UDP packets to control particular devices and serve as a control panel.
-
-## Receiving signal updates
-Structure of UDP package for receiving signal update values is given in the image below.
-
-<img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/package.png" width="300" alt="UDP package structure">
-
-## Sending commands
-
-Push button is single control currently supported for sending commands from Visualization. Plan is to add additional controls such as slider and multiple position switch. When pressed, Visualization will send message in a form of UDP package to specified socket. Contents of the message, as well as IP and port are defined in configuration XML file.
-
 # Configuration 
 
 Configurations are defined through XML file. File path to the XML file is given as a first command line parameter. If file path is missing, application will attempt to load configuration at path configs/default.xml. Configuration file consists of four important sections: basic configuration properties, and list of signals, instruments and controls.
+
+If "editor" is passed as command line parameter, application will start in WYSIWYG editor mode. This allows loading existing configuration, adding and editing of signals and instruments. Editor is still in it's early stage, however it is usable and can be seen in action in the following image.
+
+<img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/wysiwyg_configuration_editor.png" width="800" alt="WYSIWYG configuration editor">
+
+Components that are not supported can be edited directly through XML file.
 
 ## Configuration properties
 First section (`configuration`) describes basic properties, such as window resolution and UDP port number. By changing UDP port number, it is possible to have many instances of application running on the same computer. One example of such usage could be support for multiple screens.
@@ -104,6 +102,23 @@ Also, as signal real value calculation is done on the application, this can simp
     <css>color: white;  border: 1px solid red; border-radius: 5px; border-style: outset;</css>
 </control>
 ```
+
+## Statics
+
+This component is used for adding images. Images are base64 encoded and stored in configuration. This maintains principle that single configuration xml file holds all run-time specific details. 
+
+# Network Interface
+
+Visualization can receive values on UDP port specified by the <port> tag in configuration. Control buttons are supported so Visualization can also send UDP packets to control particular devices and serve as a control panel.
+
+## Receiving signal updates
+Structure of UDP package for receiving signal update values is given in the image below.
+
+<img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/package.png" width="300" alt="UDP package structure">
+
+## Sending commands
+
+Push button is single control currently supported for sending commands from Visualization. Plan is to add additional controls such as slider and multiple position switch. When pressed, Visualization will send message in a form of UDP package to specified socket. Contents of the message, as well as IP and port are defined in configuration XML file.
 
 # Multiplatform abilities
 
