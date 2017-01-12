@@ -5,9 +5,9 @@ Visualization is an application for real-time monitoring and control. To achieve
 * Controls, for sending commands. Only action button is supported at the moment.
 * Statics, for showing predefined images
 
-Layout and properties of these components is loaded from configuration XML file during run-time. Application also includes WYSIWYG configuration editor. Work on editor is still in progress and it currently supports editing of signals and instruments. 
+Layout and properties of these components are loaded from configuration xml file during run-time. Application also includes WYSIWYG configuration editor. Work on editor is still in progress and it currently supports editing of signals and instruments. 
 
-Following are two examples of different configurations. Both use exactly the same binary executable, the only difference is that different configuration XML file is used. This allows for very flexible run-time configuration.
+Following are two examples of different configurations. Both use exactly the same binary executable, the only difference is that different configuration xml file is used. This allows for very flexible run-time configuration.
 
 <img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/cpu_monitor.png" width="500" alt="Example of CPU monitor configuration">
 
@@ -15,7 +15,7 @@ Following are two examples of different configurations. Both use exactly the sam
 
 # Configuration 
 
-Configurations are defined through XML file. File path to the XML file is given as a first command line parameter. If file path is missing, application will attempt to load configuration at path configs/default.xml. Configuration file consists of several important sections: basic configuration properties, list of signals, instruments, controls and statics.
+Configurations are defined through xml file. File path to the xml file is given as a first command line parameter. If file path is missing, application will attempt to load configuration at path configs/default.xml. Configuration file consists of several important sections: basic configuration properties, list of signals, instruments, controls and statics.
 
 If "editor" is passed as command line parameter, application will start in WYSIWYG editor mode. This allows loading existing configuration, adding and editing of signals and instruments. Editor is still in it's early stage, however it is usable and can be seen in action in the following image.
 
