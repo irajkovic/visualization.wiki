@@ -17,7 +17,7 @@ Following are two examples of different configurations. Both use exactly the sam
 
 Configurations are defined through xml file. File path to the xml file is given as a first command line parameter. If file path is missing, application will attempt to load configuration at path configs/default.xml. Configuration file consists of several important sections: basic configuration properties, list of signals, instruments, controls and statics.
 
-If "editor" is passed as command line parameter, application will start in WYSIWYG editor mode. This allows loading existing configuration, adding and editing of signals and instruments. Editor is still in it's early stage, however it is usable and can be seen in action in the following image.
+If *--editor* is passed as command line parameter, application will start in WYSIWYG editor mode. This allows loading existing configuration, adding and editing of signals and instruments. Editor is still in it's early stage, however it is usable and can be seen in action in the following image.
 
 <img src="https://raw.githubusercontent.com/wiki/irajkovic/visualization/images/config_arduino.jpg" width="800" alt="WYSIWYG configuration editor">
 
