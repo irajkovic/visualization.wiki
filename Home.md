@@ -1,6 +1,6 @@
 # Introduction
 
-Visualization is an application for real-time monitoring and control. To achieve this, it uses several types of components:
+Visualization is an application for real-time monitoring and control. To achieve this, it uses several types of widgets:
 * Virtual instruments, for showing monitored values. These include instruments such as analog, digital, time plot, two axis plot, led instrument, etc. 
 * Controls, for sending commands. Only action button is supported at the moment.
 * Statics, for showing predefined images
@@ -37,7 +37,7 @@ First section (`configuration`) describes basic properties, such as window resol
 ```
 
 ## Signals
-`signals` section describes list of signals that will be available for monitoring. Each signal must have unique id, which will be used by the instrument to specify which signal is being monitored. Signals are sent via their raw values. To convert raw value into usable form, signal is multiplied by factor, and then offset is added. Factor and offset values are defined for each signal. This enables application to use simple unsigned integers to transfer values in UDP, instead of using floats which may not be supported by some micro controllers. 
+`signals` section of configuration describes list of signals that will be available for monitoring. Each signal must have unique id, which will be used by the instrument to specify which signal is being monitored. Signals are sent via their raw values. To convert raw value into usable form, signal is multiplied by factor, and then offset is added. Factor and offset values are defined for each signal. This enables application to use simple unsigned integers to transfer values in UDP, instead of using floats which may not be supported by some micro controllers. 
 Also, as signal real value calculation is done on the application, this can simplify micro controller code implementation: for example, micro controller can send raw values received from ADC directly to the visualization server, and let the server handle conversion into user readable values.
 
 ```
@@ -52,10 +52,12 @@ Also, as signal real value calculation is done on the application, this can simp
 </signal>
 ```
 ## Instruments
-`instruments` section lists positions, sizes, types, colors, font sizes and other instrument specific properties. Signal id is specified here as well. Multiple instruments can show values for the same signal. Also, it is possible for one instrument to show values for several signals, but this needs to be implemented in the instrument code. One such instrument is XY plot, which shows values from two different signals on two orthogonal axis.
+This is group of dynamic widgets that reflect signal state. Each instrument is connected to at least one signal via `signal_id` parameter. Multiple instruments can show values for the same signal. It is possible for one instrument to show values for several signals, but this needs to be implemented in the instrument code. One such instrument is XY plot, which shows values from two different signals on two orthogonal axis. 
+
+Other configurable properties depend on instrument `type`, and include properties such as positions, sizes, types, colors, font sizes as well as other instrument specific properties.
 
 ```
-<instrument>
+<widget>
    <id>1</id>
    <type>ANALOG</type>
    <signal_id>1</signal_id>
@@ -82,13 +84,13 @@ Also, as signal real value calculation is done on the application, this can simp
    <name_y>200</name_y>
    <offset_x>0</offset_x>
    <offset_y>0</offset_y>
-</instrument>
+</widget>
 ```
 
 ## Controls
-`controls` section defines list of controls that can send commands via UDP packages. Push button control sample XML is shown below. 
+Controls are widgets that can send messages via UDP protocol. Push button control sample XML is shown below. When clicked on button, message defined under tag `message` will be send to ip address and port specified under corresponding tags.
 ```
-<control>
+<widget>
     <id>2</id>
     <type>BUTTON</type>
     <width>100</width>
@@ -100,12 +102,12 @@ Also, as signal real value calculation is done on the application, this can simp
     <action_port>5000</action_port>
     <message>switch</message>
     <css>color: white;  border: 1px solid red; border-radius: 5px; border-style: outset;</css>
-</control>
+</widget>
 ```
 
 ## Statics
 
-This component is used for adding images. Images are base64 encoded and stored in configuration. This maintains principle that single configuration xml file holds all run-time specific details. 
+This component is used for widgets that don't change during application execution, such as images and labels. Images are base64 encoded and stored in configuration. This maintains principle that single configuration xml file holds all run-time specific details. 
 
 # Network Interface
 
